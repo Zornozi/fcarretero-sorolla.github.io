@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portafolio — Félix Alejandro Carretero García</title>
+  <meta name="description" content="Portafolio personal de Félix Alejandro Carretero García — HTML, CSS y ejemplos de proyectos.">
+
+  <!-- Meta Open Graph / Twitter para compartir mejor en redes -->
+  <meta property="og:title" content="Félix Alejandro Carretero García — Portafolio">
+  <meta property="og:description" content="Portafolio personal — HTML, CSS y ejemplos de proyectos.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=60">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Félix Alejandro Carretero García — Portafolio">
+  <meta name="twitter:description" content="Portafolio personal — HTML, CSS y ejemplos de proyectos.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=60">
+
+  <!--
+    Archivo: index.html (todo en un único fichero para facilitar la entrega)
+    - Contiene estilos CSS en <style> para que solo haya que descargar este archivo.
+    - Comentarios explican las secciones principales (requisito de la tarea).
+    - Incluye: header/banner, Sobre Mí, Proyectos (6), Habilidades, Contacto y Pie de página.
+    - Reflexión y guía de uso están al final en la sección "Documentación" para adjuntar con la entrega.
+  -->
+
+  <style>
+    /* -----------------------
+       Variables y reset
+       ----------------------- */
+    :root{
+      --accent:#6C63FF;
+      --muted:#f3f4f6;
+      --card:#ffffff;
+      --text:#111827;
+      --glass: rgba(255,255,255,0.7);
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;color:var(--text);background:linear-gradient(180deg,#fbfdff,#f7f9ff)}
+    a{color:inherit;text-decoration:none}
+
+    /* -----------------------
+       Header / Hero
+       ----------------------- */
+    header.hero{
+      min-height:70vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      padding:2rem;
+      color:white;
+      overflow:hidden;
+    }
+    /* background image + subtle overlay */
+    header.hero::before{
+      content:"";
+      position:absolute;inset:0;
+      background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=60');
+      background-size:cover;background-position:center;
+      filter:contrast(0.9) saturate(0.95) brightness(0.6);
+      z-index:0;
+    }
+    header .hero-inner{position:relative;z-index:2;max-width:1100px;width:100%;display:flex;gap:2rem;align-items:center}
+    nav.topnav{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:3}
+    nav.topnav ul{display:flex;gap:1rem;list-style:none;background:rgba(0,0,0,0.3);padding:.4rem .8rem;border-radius:999px}
+    nav.topnav a{color:#fff;padding:.35rem .6rem;border-radius:10px;transition:background .2s}
+    nav.topnav a:hover{background:rgba(255,255,255,0.08)}
+
+    .banner-card{background:linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));backdrop-filter:blur(6px);border-radius:18px;padding:1.6rem 2rem;display:flex;gap:1.2rem;align-items:center;width:100%}
+    .logo-oval{width:80px;height:80px;border-radius:14px;display:grid;place-items:center;background:var(--glass);box-shadow:0 6px 20px rgba(10,10,30,0.25)}
+    .logo-oval svg{width:46px;height:46px}
+    .hero-text h1{font-size:2rem;margin:0 0 .2rem}
+    .hero-text p{margin:0;color:rgba(255,255,255,0.85)}
+
+    /* -----------------------
+       Layout container and sections
+       ----------------------- */
+    .container{max-width:1100px;margin:2.2rem auto;padding:0 1.1rem}
+    section{margin:2.8rem 0}
+    h2.section-title{font-size:1.2rem;margin:0 0 1rem;color:var(--text)}
+
+    /* -----------------------
+       Sobre mí: tarjeta
+       ----------------------- */
+    .about-card{background:var(--card);border-radius:var(--radius);padding:1.4rem;box-shadow:0 6px 24px rgba(16,24,40,0.06);display:flex;gap:1rem;align-items:center}
+    .about-card img{width:110px;height:110px;object-fit:cover;border-radius:12px}
+    .socials{display:flex;gap:.6rem;margin-top:.6rem}
+    .socials a{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--muted);transition:transform .18s, background .18s}
+    .socials a:hover{transform:translateY(-4px);background:var(--accent);}
+    .socials svg{width:20px;height:20px}
+    .socials a:hover svg{filter:brightness(0) invert(1)}
+
+    /* -----------------------
+       Proyectos: grid
+       ----------------------- */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+    .proj{background:var(--card);padding:1rem;border-radius:12px;box-shadow:0 8px 24px rgba(11,20,40,0.05);display:flex;flex-direction:column;gap:.6rem}
+    .proj img{height:120px;object-fit:cover;border-radius:8px}
+    .proj h3{margin:.2rem 0;font-size:1rem}
+    .proj p{flex:1;margin:0;color:#475569;font-size:.92rem}
+    .proj .tag{font-size:.8rem;color:var(--accent)}
+
+    /* -----------------------
+       Habilidades: barras
+       ----------------------- */
+    .skills{display:grid;grid-template-columns:1fr;gap:.8rem}
+    .skill{background:var(--card);padding:.8rem;border-radius:12px;display:flex;flex-direction:column;gap:.5rem}
+    .skill .bar{background:var(--muted);height:12px;border-radius:999px;overflow:hidden}
+    .skill .bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#00d4ff);width:50%;transition:width .6s}
+    .skill small{color:#475569}
+
+    /* -----------------------
+       Form contacto
+       ----------------------- */
+    form.contact{background:linear-gradient(180deg,#fff,#fbfdff);padding:1.2rem;border-radius:12px;box-shadow:0 8px 30px rgba(11,20,40,0.05)}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+    label{display:flex;flex-direction:column;font-size:.9rem}
+    input,textarea{padding:.6rem;border-radius:8px;border:1px solid #e6edf3;font-family:inherit}
+    input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 6px 20px rgba(108,99,255,0.08)}
+    input:hover,textarea:hover{background:#fbfbff}
+    button.send{background:var(--accent);color:white;padding:.8rem 1rem;border-radius:10px;border:0;font-weight:600;cursor:pointer;transition:transform .14s,box-shadow .14s}
+    button.send:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(108,99,255,0.18)}
+
+  /* Utilidad: botón ancho completo (usado en tarjetas o formularios) */
+  .boton-full{display:block;width:100%;text-align:center;padding:.6rem;border-radius:8px}
+
+    /* -----------------------
+       Footer
+       ----------------------- */
+    footer{padding:2rem 0;text-align:center;color:#64748b}
+
+    /* -----------------------
+       Responsive tweaks
+       ----------------------- */
+    @media(max-width:720px){
+      nav.topnav{left:14px;transform:none;top:12px}
+      .hero-inner{flex-direction:column;align-items:flex-start}
+      .grid-2{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV / HEADER -->
+  <header class="hero" id="home">
+    <nav class="topnav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="#home">Inicio</a></li>
+        <li><a href="#about">Sobre mí</a></li>
+        <li><a href="#projects">Proyectos</a></li>
+        <li><a href="#skills">Habilidades</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-inner container">
+      <!-- Banner con logo y texto central -->
+      <div class="banner-card">
+        <!-- logo-oval removed as requested -->
+        <div class="hero-text">
+          <h1>Félix Alejandro Carretero García — Portafolio</h1>
+          <p>Desarrollador web en formación · HTML • CSS • JavaScript básico · Linux · Redes</p>
+          <p style="font-size:.9rem;margin-top:.45rem;color:rgba(255,255,255,0.85)">¿Buscas a alguien joven, con ganas de aprender y capaz de adaptarse? Aquí tienes mi trabajo.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main role="main" aria-label="Contenido principal">
+    <!-- SOBRE MÍ -->
+    <section id="about" class="container">
+      <h2 class="section-title">Sobre Mí</h2>
+      <div class="about-card">
+  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=60" alt="Foto personal">
+        <div>
+          <!-- Breve biografía. Sustituye el texto por tu biografía real antes de entregar -->
+          <p><strong>Hola — soy Félix Alejandro Carretero García.</strong> Estudiante de grado medio en Sistemas Microinformáticos y Redes (SMR). He realizado prácticas y proyectos en montaje y reparación de equipos, configuración de servidores ligeros, y he creado páginas web estáticas en HTML y CSS. Busco oportunidades para seguir aprendiendo y colaborar en proyectos reales.</p>
+          <div class="socials" aria-hidden="false">
+            <!-- Iconos SVG que cambian con hover gracias a CSS -->
+            <a href="#" title="GitHub" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C7.03 2 3 6.03 3 11c0 4 2.87 7.4 6.84 8.6.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.45-1.18-1.11-1.5-1.11-1.5-.91-.62.07-.61.07-.61 1 .07 1.53 1.02 1.53 1.02.9 1.53 2.36 1.09 2.94.83.09-.64.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.02-2.68-.1-.25-.44-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.48 9.48 0 0112 6.8c.85.004 1.71.114 2.51.335 1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.21 2.39.1 2.64.64.7 1.02 1.59 1.02 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.86 0 1.34-.01 2.42-.01 2.75 0 .26.18.59.69.49A9.01 9.01 0 0021 11c0-4.97-4.03-9-9-9z" fill="#0f172a"/></svg>
+            </a>
+            <a href="#" title="LinkedIn" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4.98 3.5C3.88 3.5 3 4.38 3 5.5s.88 2 1.98 2A1.99 1.99 0 006 5.5c0-1.12-.88-2-1.02-2zM3.5 8.98H6v10.52H3.5V8.98zM9.5 8.98h2.4v1.44h.03c.33-.62 1.14-1.28 2.34-1.28 2.5 0 2.96 1.65 2.96 3.79v6.57h-2.5v-5.82c0-1.39-.02-3.19-1.95-3.19-1.96 0-2.25 1.53-2.25 3.09v5.92H9.5V8.98z" fill="#0f172a"/></svg>
+            </a>
+            <a href="#" title="Instagram" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6a5 5 0 100 10 5 5 0 000-10z" fill="#0f172a"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="projects" class="container">
+      <h2 class="section-title">Galería de Proyectos</h2>
+      <div class="projects-grid">
+        <!-- Seis proyectos de ejemplo. Sustituye imagenes, títulos y descripciones por tus proyectos reales. -->
+        <article class="proj">
+          <img src="https://images.unsplash.com/photo-1518773553398-650c184e0bb3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60" alt="Proyecto 1">
+          <h3>Web Institucional — Ayuntamiento</h3>
+          <p>Landing estática realizada en HTML y CSS con diseño responsive. Incluye formulario de contacto y mapa.</p>
+          <div class="tag">HTML • CSS</div>
+        </article>
+
+        <article class="proj">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/c/c9/Simulazione_di_una_rete_-_Cisco_Packet_Tracer.jpg" alt="Cisco Packet Tracer - simulación de red">
+          <h3>Simulación de Red — Packet Tracer</h3>
+          <p>Diseño y simulación de una red para una sede municipal: VLANs, subredes y CPD básico.</p>
+          <div class="tag">Redes • Packet Tracer</div>
+        </article>
+
+        <article class="proj">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60" alt="Proyecto 3">
+          <h3>Servidor Apache — Múltiples Virtual Hosts</h3>
+          <p>Configuración de Apache con dos sitios independientes, certificados locales y scripts de despliegue.</p>
+          <div class="tag">Linux • Apache</div>
+        </article>
+
+        <article class="proj">
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60" alt="Proyecto 4">
+          <h3>Automatización — Scripts</h3>
+          <p>Scripting para automatizar tareas en Linux: backups, monitorización básica y despliegue de servicios.</p>
+          <div class="tag">Bash • Python</div>
+        </article>
+
+        <article class="proj">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60" alt="Proyecto 5">
+          <h3>Proyecto de Aplicación Web — CRUD</h3>
+          <p>Mini aplicación para gestionar usuarios y tareas. Frontend con HTML/CSS y lógica básica con JS.</p>
+          <div class="tag">HTML • JS</div>
+        </article>
+
+        <article class="proj">
+          <img src="https://images.unsplash.com/photo-1485217988980-11786ced9454?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60" alt="Proyecto 6">
+          <h3>Formación y Talleres — Soporte a Mayores</h3>
+          <p>Material y presentaciones para talleres de alfabetización digital y soporte a personas mayores.</p>
+          <div class="tag">Comunicación • Docencia</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section id="skills" class="container">
+      <h2 class="section-title">Habilidades y Conocimientos</h2>
+      <div class="skills">
+        <div class="skill">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>HTML</strong><small>90%</small>
+          </div>
+          <div class="bar" aria-hidden><i style="width:90%"></i></div>
+          <small>Maquetación semántica, formularios y accesibilidad básica.</small>
+        </div>
+
+        <div class="skill">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>CSS</strong><small>80%</small>
+          </div>
+          <div class="bar" aria-hidden><i style="width:80%"></i></div>
+          <small>Flexbox, Grid, responsive design y animaciones CSS.</small>
+        </div>
+
+        <div class="skill">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>JavaScript (básico)</strong><small>55%</small>
+          </div>
+          <div class="bar" aria-hidden><i style="width:55%"></i></div>
+          <small>Lógica DOM, eventos y formularios. Aún aprendiendo.</small>
+        </div>
+
+        <div class="skill">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>Linux / Servidores</strong><small>70%</small>
+          </div>
+          <div class="bar" aria-hidden><i style="width:70%"></i></div>
+          <small>Administración básica, configuración Apache y conceptos de CPD.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contact" class="container">
+      <h2 class="section-title">Contacto</h2>
+      <p><strong>¿Quieres contratarme? ¡Hablemos!</strong> Rellena y envía el formulario — todos los campos son obligatorios.</p>
+
+      <!-- Formulario con validación HTML5. No envía datos realmente. -->
+      <form class="contact" onsubmit="event.preventDefault(); alert('Este formulario es de ejemplo; añade back-end o JS para que funcione.');">
+        <div class="grid-2">
+          <label>Nombre
+            <input type="text" name="nombre" placeholder="Tu nombre" required minlength="2">
+          </label>
+
+          <label>Correo electrónico
+            <input type="email" name="email" placeholder="tu@ejemplo.com" required>
+          </label>
+        </div>
+
+        <label>Mensaje
+          <textarea name="mensaje" rows="6" placeholder="¿En qué puedo ayudarte?" required></textarea>
+        </label>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:.6rem">
+          <button type="submit" class="send">Enviar mensaje</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- DOCUMENTACIÓN / REFLEXIÓN (para adjuntar en la entrega) -->
+    <section id="docs" class="container">
+      <h2 class="section-title">Documentación para la entrega</h2>
+      <article class="proj" style="padding:1rem">
+  <h3>Portada y enlace público</h3>
+  <p>Nombre: Félix Alejandro Carretero García — Portafolio web<br>
+  Archivo principal: <code>portafolio.html</code> (este fichero). Publicación sugerida: GitHub Pages.</p>
+
+        <h3>Guía de usuario (resumen)</h3>
+        <ol>
+          <li>Abre <code>index.html</code> en tu navegador (doble clic o arrastrar al navegador).</li>
+          <li>Usa el menú para navegar por anclas: Inicio, Sobre mí, Proyectos, Habilidades, Contacto.</li>
+          <li>En Proyectos encontrarás 6 tarjetas de ejemplo; sustituye por tus propias capturas y descripciones.</li>
+        </ol>
+
+        <h3>Herramientas y recursos usados</h3>
+        <ul>
+          <li>Editor: Visual Studio Code (recomendado).</li>
+          <li>Imágenes de ejemplo: Unsplash (solo para maqueta; sustituir por imágenes propias antes de entregar).</li>
+          <li>IA usada: ChatGPT para generar la estructura HTML/CSS y ofrecer la guía de publicación.</li>
+        </ul>
+
+        <h3>Reflexión sobre el uso de IA</h3>
+        <p>He utilizado IA para acelerar la generación del esqueleto del portafolio (estructura HTML, estilos CSS y ejemplos de contenido). Ventajas: gané tiempo, obtuve un diseño coherente y comentarios en el código que me ayudaron a entender cada parte. Desafíos: algunos ajustes visuales y preferencias personales requieren retoques manuales (imágenes y el contenido real). También hay que revisar siempre la accesibilidad y la semántica porque la IA puede proponer soluciones buenas pero no perfectas para casos concretos.</p>
+
+        <h3>Checklist para entregar</h3>
+        <ul>
+          <li>Sustituir textos de ejemplo por tu biografía real.</li>
+          <li>Reemplazar imágenes de Unsplash por capturas o imágenes propias.</li>
+          <li>Comprimir los archivos en un ZIP: <code>index.html</code> (y carpeta /assets si añades imágenes).</li>
+          <li>Subir repositorio a GitHub y activar Pages (opcional) para obtener un enlace público.</li>
+        </ul>
+      </article>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 Félix Alejandro Carretero García</p>
+    </div>
+  </footer>
+
+</body>
+</html>
